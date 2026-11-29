@@ -11,7 +11,10 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
 
     public CarBookingFileDataAccessService(String filePath) {
         this.filePath = filePath;
-        bookings = new CarBooking[10];
+        this.bookings = new CarBooking[10];
+        this.count = 0;
+
+        readCarBookingFromBinaryFile();
     }
 
     @Override
@@ -32,11 +35,10 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
 
     @Override
     public void saveBooking(CarBooking booking) {
-        // read existing bookings from the file
-        readCarBookingFromBinaryFile(); // not checked if the file exists or not.
         // add the new booking
         if (count == bookings.length)
             expandCapacity();
+
         bookings[count++] = booking;
 
         // write them all back
@@ -55,15 +57,12 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
 
     @Override
     public void deleteBooking(UUID id) {
-        // read existing bookings from the file
-        readCarBookingFromBinaryFile();
-        // remove the one with the matching id
         for (int i = 0; i < count; i++) {
             if (bookings[i].getId().equals(id)) {
                 bookings[i] = bookings[count - 1];
                 bookings[count - 1] = null;
                 count--;
-                return;
+                break;
             }
         }
         // write the rest back
@@ -74,10 +73,6 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
 
     // serialization
     private void saveCarBookingToBinaryFile() {
-        if (getBookings().length == 0) {
-            System.out.println("The data file is empty");
-            return;
-        }
 
         try (ObjectOutputStream output =
                 new ObjectOutputStream(new FileOutputStream(filePath))) {
@@ -91,13 +86,20 @@ public class CarBookingFileDataAccessService implements CarBookingDao {
 
     // deserialization
     private void readCarBookingFromBinaryFile() {
+
+        File file = new File(filePath);
+
+        if (!file.exists())
+            return;
+
         try (ObjectInputStream input =
                 new ObjectInputStream(new FileInputStream(filePath))) {
 
             bookings = (CarBooking[]) input.readObject();
+            count = bookings.length;
 
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println(e.getMessage());
+            throw new RuntimeException("Unable to load data from file", e);
         }
     }
 }

@@ -22,7 +22,7 @@ import java.util.Scanner;
 import java.util.UUID;
 
 public class CarBookingSystem {
-    private final String path = "src" + "/com/shuab/";
+    private final String path = "src/com/shuab/resources/";
     // dependencies
     private final UserDao userDao = new UserFileDataAccessService(path + "users.dat");
     private final CarDao carDao = new CarFileDataAccessService(

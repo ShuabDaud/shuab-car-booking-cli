@@ -8,7 +8,7 @@ public class CarBookingArrayDataAccessService implements CarBookingDao {
     private int counter;
 
 
-    private CarBookingArrayDataAccessService() {
+    public CarBookingArrayDataAccessService() {
         bookings = new CarBooking[10];
     }
 

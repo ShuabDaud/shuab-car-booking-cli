@@ -623,7 +623,7 @@ public class CarBookingService {
 ```java
 public static void main(String[] args) {
     // Swap booking implementation here
-    CarBookingDao carBookingDao = new CarBookingFileDataAccessService("bookings.dat");
+    CarBookingDao carBookingDao = new CarBookingFileDataAccessService("bookingrs.dat");
     // CarBookingDao carBookingDao = new CarBookingArrayDataAccessService();
 
     CarDao carDao = new CarArrayDataAccessService();
@@ -951,7 +951,7 @@ class CarBookingFileDataAccessServiceTest {
 
     @BeforeEach
     void setUp() {
-        String filePath = tempDir.resolve("bookings.dat").toString();
+        String filePath = tempDir.resolve("bookingrs.dat").toString();
         underTest = new CarBookingFileDataAccessService(filePath);
     }
 
