@@ -65,7 +65,9 @@ public class CarFileDataAccessService implements CarDao {
 
             while ((line = reader.readLine()) != null) {
                 String[] data = line.split(",");
+
                 if (data.length < column) continue;
+
                 cars[count++] = new Car(
                         UUID.fromString(data[0].trim()),
                         data[1].trim(),

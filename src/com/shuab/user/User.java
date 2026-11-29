@@ -8,7 +8,7 @@ import java.util.UUID;
 public class User implements Serializable {
 
     @Serial
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = -7210759032607736619L;
 
     private final UUID id;
     private final String name;

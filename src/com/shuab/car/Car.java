@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public class Car implements Serializable {
     @Serial
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 7381622035284481264L;
 
     private final UUID id;
     private final String regNumber;
