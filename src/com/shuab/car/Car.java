@@ -1,14 +1,19 @@
 package com.shuab.car;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public class Car {
-    private UUID id;
-    private String regNumber;
-    private BigDecimal rentalPricePerDay;
-    private Brand brand;
-    private boolean isElectric;
+public class Car implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 7381622035284481264L;
+
+    private final UUID id;
+    private final String regNumber;
+    private final BigDecimal rentalPricePerDay;
+    private final Brand brand;
+    private final boolean isElectric;
 
     public Car(UUID id,
                String regNumber,

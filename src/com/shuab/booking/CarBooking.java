@@ -3,21 +3,27 @@ package com.shuab.booking;
 import com.shuab.car.Car;
 import com.shuab.user.User;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-public class CarBooking {
-    private UUID id;
-    private User user;
-    private Car car;
-    private LocalDate startDate;
-    private LocalDate endDate;
-    private BigDecimal price;
-    private BookingStatus status;
-    private LocalDateTime bookedAt;
+public class CarBooking implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private final UUID id;
+    private final User user;
+    private final Car car;
+    private final LocalDate startDate;
+    private final LocalDate endDate;
+    private final BigDecimal price;
+    private final BookingStatus status;
+    private final LocalDateTime bookedAt;
 
 
     public CarBooking(UUID id,

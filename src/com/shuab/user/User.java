@@ -1,11 +1,17 @@
 package com.shuab.user;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
-public class User {
-    private UUID id;
-    private String name;
+public class User implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = -7210759032607736619L;
+
+    private final UUID id;
+    private final String name;
 
     public User(UUID id, String name) {
         this.id = id;
